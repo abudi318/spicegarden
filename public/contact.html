@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Spice Garden Restaurant - find us, call us, or send us a message. Located at 42 High Street, London.">
+    <title>Spice Garden Restaurant | Contact</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand-text">Spice Garden</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservations.html">Reservations</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header page-header-contact">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you</p>
+        </div>
+    </header>
+
+    <main class="contact-section" id="main-content">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="form-card">
+                        <h2>Send Us a Message</h2>
+                        <p class="form-intro">Have a question, comment, or special request? Drop us a line and we'll get back to you within 24 hours.</p>
+
+                        <div class="alert alert-success d-none" id="contactSuccess" role="alert">
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Message Sent!</strong> Thank you for getting in touch. We'll reply to your email within 24 hours.
+                        </div>
+
+                        <div class="alert alert-danger d-none" id="contactError" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <strong>Failed to send.</strong> Please try again or email us directly.
+                        </div>
+
+                        <div id="contactFormContainer">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="form-label">Full Name <span class="required">*</span></label>
+                                    <input type="text" class="form-control" id="contactName" name="name" required minlength="2" placeholder="Your full name" aria-required="true">
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label">Email Address <span class="required">*</span></label>
+                                    <input type="email" class="form-control" id="contactEmail" name="email" required placeholder="your@email.com" aria-required="true">
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactSubject" class="form-label">Subject <span class="required">*</span></label>
+                                    <input type="text" class="form-control" id="contactSubject" name="subject" required minlength="3" placeholder="What is this about?" aria-required="true">
+                                    <div class="invalid-feedback">Please enter a subject.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label">Message <span class="required">*</span></label>
+                                    <textarea class="form-control" id="contactMessage" name="message" rows="5" required minlength="10" maxlength="1000" placeholder="Your message..." aria-required="true"></textarea>
+                                    <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+                                    <div class="char-count"><span id="messageCount">0</span>/1000 characters</div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary-custom btn-lg w-100" id="submitContact">
+                                        <i class="fas fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info + Map -->
+                <div class="col-lg-5">
+                    <div class="contact-info-card">
+                        <h3>Find Us</h3>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address</strong>
+                                <p>42 High Street<br>London, E1 7PT<br>United Kingdom</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <p><a href="tel:+442079460958">020 7946 0958</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p><a href="mailto:hello@spicegarden.co.uk">hello@spicegarden.co.uk</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <h3>Opening Hours</h3>
+                        <table class="hours-table" aria-label="Opening hours">
+                            <tbody>
+                                <tr><td>Monday – Thursday</td><td>12:00 – 22:00</td></tr>
+                                <tr><td>Friday – Saturday</td><td>12:00 – 23:00</td></tr>
+                                <tr><td>Sunday</td><td>12:00 – 21:00</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Google Map Embed -->
+                    <div class="map-container">
+                        <h3>Our Location</h3>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.4!2d-0.0715!3d51.5175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTHCsDMxJzAzLjAiTiAwwrAwNCcxNy40Ilc!5e0!3m2!1sen!2suk!4v1"
+                            width="100%" 
+                            height="300" 
+                            style="border:0; border-radius: 12px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Spice Garden Restaurant Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Visit Us</h4>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt"></i> 42 High Street, London, E1 7PT</p>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+442079460958">020 7946 0958</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:hello@spicegarden.co.uk">hello@spicegarden.co.uk</a></p>
+                    </address>
+                </div>
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours-list">
+                        <li>Monday – Thursday: 12:00 – 22:00</li>
+                        <li>Friday – Saturday: 12:00 – 23:00</li>
+                        <li>Sunday: 12:00 – 21:00</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12 footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a> <a href="menu.html">Menu</a> <a href="about.html">About</a>
+                        <a href="reservations.html">Reservations</a> <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Spice Garden Restaurant. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
