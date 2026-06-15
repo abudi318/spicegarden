@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a table at Spice Garden Restaurant. Easy online reservations for lunch, dinner, and special events.">
+    <title>Spice Garden Restaurant | Reservations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand-text">Spice Garden</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="reservations.html">Reservations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header page-header-reservations">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <h1>Reserve a Table</h1>
+            <p>Book your dining experience at Spice Garden</p>
+        </div>
+    </header>
+
+    <main class="reservation-section" id="main-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-card">
+                        <h2>Booking Details</h2>
+                        <p class="form-intro">Fill in the form below and we'll confirm your reservation by email. For groups larger than 10, please call us directly.</p>
+
+                        <!-- Success Message (hidden by default) -->
+                        <div class="alert alert-success d-none" id="bookingSuccess" role="alert">
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Booking Confirmed!</strong> Thank you for your reservation. A confirmation email has been sent to your email address. We look forward to seeing you!
+                        </div>
+
+                        <!-- Error Message (hidden by default) -->
+                        <div class="alert alert-danger d-none" id="bookingError" role="alert">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <strong>Booking Failed.</strong> <span id="errorMessage">Please try again or call us directly.</span>
+                        </div>
+
+                        <!-- Reservation Form -->
+                        <div id="reservationFormContainer">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required minlength="2" maxlength="100" placeholder="Your full name" aria-required="true">
+                                    <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com" aria-required="true">
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required pattern="[0-9+\s\-]{7,15}" placeholder="07123 456789" aria-required="true">
+                                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="guests" class="form-label">Number of Guests <span class="required">*</span></label>
+                                    <select class="form-select" id="guests" name="guests" required aria-required="true">
+                                        <option value="" selected disabled>Select guests</option>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                        <option value="5">5 Guests</option>
+                                        <option value="6">6 Guests</option>
+                                        <option value="7">7 Guests</option>
+                                        <option value="8">8 Guests</option>
+                                        <option value="9">9 Guests</option>
+                                        <option value="10">10 Guests</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select the number of guests.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Preferred Date <span class="required">*</span></label>
+                                    <input type="date" class="form-control" id="date" name="date" required aria-required="true">
+                                    <div class="invalid-feedback">Please select a date (must be today or later).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="time" class="form-label">Preferred Time <span class="required">*</span></label>
+                                    <select class="form-select" id="time" name="time" required aria-required="true">
+                                        <option value="" selected disabled>Select time</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="12:30">12:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="18:00">18:00</option>
+                                        <option value="18:30">18:30</option>
+                                        <option value="19:00">19:00</option>
+                                        <option value="19:30">19:30</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="20:30">20:30</option>
+                                        <option value="21:00">21:00</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a time.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="requests" class="form-label">Special Requests (optional)</label>
+                                    <textarea class="form-control" id="requests" name="requests" rows="3" maxlength="500" placeholder="Allergies, dietary requirements, celebrations, seating preferences..."></textarea>
+                                    <div class="char-count"><span id="requestsCount">0</span>/500 characters</div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary-custom btn-lg w-100" id="submitBooking">
+                                        <i class="fas fa-calendar-check"></i> Confirm Reservation
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Another -->
+                        <div class="text-center d-none" id="bookAnother">
+                            <button type="button" class="btn btn-primary-custom" id="newBookingBtn">
+                                <i class="fas fa-plus"></i> Make Another Reservation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Info -->
+                <div class="col-lg-4">
+                    <div class="reservation-info-card">
+                        <h3><i class="fas fa-info-circle"></i> Good to Know</h3>
+                        <ul>
+                            <li><i class="fas fa-clock"></i> We hold your table for 15 minutes</li>
+                            <li><i class="fas fa-users"></i> Groups of 10+ please call us</li>
+                            <li><i class="fas fa-baby"></i> Children are welcome</li>
+                            <li><i class="fas fa-wheelchair"></i> Full wheelchair access</li>
+                            <li><i class="fas fa-dog"></i> Guide dogs welcome</li>
+                        </ul>
+                    </div>
+                    <div class="reservation-info-card">
+                        <h3><i class="fas fa-phone-alt"></i> Prefer to Call?</h3>
+                        <p>Our team is happy to help:</p>
+                        <a href="tel:+442079460958" class="phone-link">020 7946 0958</a>
+                        <p class="mt-2"><small>Available during opening hours</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Visit Us</h4>
+                    <address>
+                        <p><i class="fas fa-map-marker-alt"></i> 42 High Street, London, E1 7PT</p>
+                        <p><i class="fas fa-phone"></i> <a href="tel:+442079460958">020 7946 0958</a></p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:hello@spicegarden.co.uk">hello@spicegarden.co.uk</a></p>
+                    </address>
+                </div>
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours-list">
+                        <li>Monday – Thursday: 12:00 – 22:00</li>
+                        <li>Friday – Saturday: 12:00 – 23:00</li>
+                        <li>Sunday: 12:00 – 21:00</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12 footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a> <a href="menu.html">Menu</a> <a href="about.html">About</a>
+                        <a href="reservations.html">Reservations</a> <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Spice Garden Restaurant. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
